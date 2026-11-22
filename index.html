@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kawaii Life</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kawaii Life : élève un petit Kawaii gourmand qui devient ce que tu lui donnes à manger. 14 formes à découvrir, 4 univers, mini-jeux et énigmes. Bientôt sur Google Play.">
+<meta property="og:title" content="Kawaii Life — Il devient ce qu'il mange">
+<meta property="og:description" content="Un petit compagnon gourmand qui évolue selon ce que tu lui donnes à manger. Bientôt sur Google Play.">
+<meta property="og:image" content="https://kawaii-life.github.io/img/logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fdeef5">
+<link rel="icon" href="img/kawaii_babywai.png">
+<style>
+@font-face { font-family: "Fredoka"; src: url("Fredoka-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+:root {
+  --bg: #fdeef5; --card: #fffafc; --ink: #4a2f6b; --soft: #7a5c99;
+  --pink: #ff8fc4; --pink-d: #e5609f; --blue: #6cc8ff; --green: #c7e8b0;
+  --yellow: #ffe98a; --line: #ead9f2; --sky: #dff1ff;
+  --w-mush: #ffd6ea; --w-ice: #dff1ff; --w-forest: #d9f0c8; --w-desert: #ffe9b8; --white: #ffffff; --badge-shadow: #2e1b45;
+  color-scheme: light; /* univers pastel du jeu : un seul thème, assumé */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif; font-weight: 600;
+  line-height: 1.55; font-size: 18px; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--pink-d); }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* En-tête */
+.hero {
+  background: linear-gradient(180deg, var(--sky) 0%, var(--bg) 100%);
+  padding: 48px 0 32px; text-align: center; position: relative;
+}
+.hero .logo { width: min(560px, 92%); margin: 0 auto; animation: pop .8s ease-out both; }
+.tagline { font-size: clamp(26px, 5vw, 40px); margin: 18px 0 6px; line-height: 1.2; }
+.sub { color: var(--soft); max-width: 620px; margin: 0 auto 26px; }
+.badge {
+  display: inline-block; background: var(--ink); color: var(--white); text-decoration: none;
+  padding: 14px 26px; border-radius: 999px; font-size: 18px; box-shadow: 0 6px 0 var(--badge-shadow);
+}
+.badge small { display: block; font-size: 12px; opacity: .8; letter-spacing: .04em; text-transform: uppercase; }
+.parade { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+.parade img { height: 70px; width: auto; animation: bob 3s ease-in-out infinite; }
+.parade img:nth-child(2n) { animation-delay: -.8s; }
+.parade img:nth-child(3n) { animation-delay: -1.6s; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Sections */
+section { padding: 56px 0; }
+h2 { text-wrap: balance; font-size: clamp(26px, 4.5vw, 36px); margin: 0 0 10px; line-height: 1.2; }
+.kicker { color: var(--pink-d); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; margin: 0 0 6px; }
+.lead { color: var(--soft); max-width: 700px; }
+
+/* Genèse */
+.story { background: var(--card); border: 4px solid var(--line); border-radius: 36px; padding: 36px clamp(20px, 4vw, 48px); }
+.story p { max-width: 720px; }
+.story blockquote {
+  margin: 24px 0; padding: 18px 22px; background: var(--yellow); border-radius: 24px;
+  font-size: clamp(20px, 3.4vw, 26px); line-height: 1.3;
+}
+
+/* Piliers */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 28px; }
+.pill { background: var(--card); border: 4px solid var(--line); border-radius: 28px; padding: 24px; }
+.pill .ico { height: 64px; width: auto; }
+.pill h3 { margin: 6px 0 6px; font-size: 22px; }
+.pill p { margin: 0; color: var(--soft); font-size: 17px; }
+
+/* Branches */
+.branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 26px; }
+.branch { background: var(--card); border-radius: 24px; padding: 16px; text-align: center; border: 4px solid var(--line); }
+.branch img { height: 96px; width: auto; margin: 0 auto 6px; object-fit: contain; }
+.branch b { display: block; font-size: 19px; }
+.branch span { color: var(--soft); font-size: 15px; }
+
+/* Captures */
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 22px; margin-top: 24px; }
+.shots figure { flex: 0 0 min(240px, 70vw); margin: 0; scroll-snap-align: center; }
+.shots img { border-radius: 28px; border: 5px solid var(--white); box-shadow: 0 10px 24px rgba(74,47,107,.18); }
+.shots figcaption { text-align: center; margin-top: 10px; color: var(--soft); font-size: 16px; }
+
+/* Univers */
+.worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; }
+.world { border-radius: 24px; padding: 18px; color: var(--ink); }
+.world b { font-size: 20px; display: block; }
+.world span { font-size: 16px; }
+
+/* Fin */
+.cta { text-align: center; background: linear-gradient(180deg, var(--bg), var(--green)); }
+footer { background: var(--green); padding: 26px 0 40px; text-align: center; font-size: 15px; color: var(--soft); }
+footer nav { display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Kawaii Life" width="800" height="208">
+    <p class="tagline">Il devient ce qu'il mange.</p>
+    <p class="sub">Élève un petit Kawaii gourmand, choisis ce qu'il mange et regarde-le se transformer. Joue pour lui, réfléchis avec lui, et fais-lui un nid douillet.</p>
+    <a class="badge" href="#bientot"><small>Bientôt sur</small>Google Play</a>
+    <div class="parade" aria-hidden="true">
+      <img src="img/kawaii_babywai.png" alt="">
+      <img src="img/kawaii_candykidswai.png" alt="">
+      <img src="img/kawaii_flanwai.png" alt="">
+      <img src="img/kawaii_creamwai.png" alt="">
+      <img src="img/kawaii_coffeewai.png" alt="">
+      <img src="img/kawaii_fruitwai.png" alt="">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="genese">
+    <div class="wrap">
+      <div class="story">
+        <p class="kicker">La genèse</p>
+        <h2>Tout est parti d'un croquis</h2>
+        <p>Une maison champignon, un petit être tout rond aux joues roses, quatre jauges et une simple question griffonnée à côté :</p>
+        <blockquote>« Et s'il devenait ce qu'on lui donne à manger ? »</blockquote>
+        <p>Une glace, et il devient tout crémeux. Un flan, et le voilà caramel. Une grappe de raisin, une tasse de café… Chaque repas dessine une branche différente d'un arbre d'évolution. De cette idée est né le <b>Babywai</b>, puis toute une famille de Kawaii aux noms en « -wai ».</p>
+        <p>Très vite, une deuxième envie s'est ajoutée : un compagnon qui ne grandit pas seulement grâce à l'adresse, mais aussi grâce à la réflexion. Plus il évolue, plus les énigmes qu'il te propose deviennent malines.</p>
+        <p>Il restait à lui construire un monde : un igloo sous la neige, une cabane au cœur de la forêt, une tente à l'oasis… Kawaii Life était né. C'est un petit jeu doux, fait pour quelques minutes de tendresse par jour.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="jeu">
+    <div class="wrap">
+      <p class="kicker">Le jeu</p>
+      <h2>Trois raisons de craquer</h2>
+      <div class="pillars">
+        <div class="pill"><img class="ico" src="img/kawaii_flanwai.png" alt=""><h3>Il devient ce qu'il mange</h3><p>Glace, gâteau, fruits ou café : la nourriture que tu choisis décide de sa forme. 14 Kawaii à découvrir et à collectionner dans l'Album.</p></div>
+        <div class="pill"><img class="ico" src="img/kawaii_candykidswai.png" alt=""><h3>Jouer pour lui</h3><p>Quatre mini-jeux rapides (éclater des bulles, attraper des snacks, trouver les paires, taper en rythme) pour gagner des étoiles.</p></div>
+        <div class="pill"><img class="ico" src="img/kawaii_babywai.png" alt=""><h3>Réfléchir avec lui</h3><p>Suites logiques, logique spatiale, énigmes et quiz rapportent des ampoules. Les questions grandissent avec lui.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">L'évolution</p>
+      <h2>Quatre branches gourmandes</h2>
+      <p class="lead">Du Babywai au CandyKidswai, puis vers la branche que ses repas préférés auront choisie.</p>
+      <div class="branches">
+        <div class="branch"><img src="img/kawaii_creamwai.png" alt="Creamwai" loading="lazy"><b>Glace / Crème</b><span>tout doux, tout frais</span></div>
+        <div class="branch"><img src="img/kawaii_cakewai.png" alt="Cakewai" loading="lazy"><b>Gâteau / Flan</b><span>fondant et caramel</span></div>
+        <div class="branch"><img src="img/kawaii_fruitwai.png" alt="Fruitwai" loading="lazy"><b>Fruits</b><span>pétillant et vitaminé</span></div>
+        <div class="branch"><img src="img/kawaii_coffeewai.png" alt="Coffeewai" loading="lazy"><b>Café</b><span>un petit air réveillé</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="captures" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">En images</p>
+      <h2>Un aperçu de son petit monde</h2>
+      <div class="shots">
+        <figure><img src="img/01-maison.jpg" alt="La maison champignon et le Kawaii" width="540" height="1170" loading="lazy"><figcaption>Prends soin de lui</figcaption></figure>
+        <figure><img src="img/13-evolution.jpg" alt="L'arbre d'évolution" width="540" height="1170" loading="lazy"><figcaption>Choisis sa branche</figcaption></figure>
+        <figure><img src="img/07-jouer.jpg" alt="Les mini-jeux" width="540" height="1170" loading="lazy"><figcaption>Quatre mini-jeux</figcaption></figure>
+        <figure><img src="img/12-reflechir.jpg" alt="Les questions de réflexion" width="540" height="1170" loading="lazy"><figcaption>Des énigmes qui grandissent</figcaption></figure>
+        <figure><img src="img/15-boutique.jpg" alt="La boutique" width="540" height="1170" loading="lazy"><figcaption>Décore son intérieur</figcaption></figure>
+        <figure><img src="img/02-glace.jpg" alt="L'igloo des neiges" width="540" height="1170" loading="lazy"><figcaption>L'igloo des neiges</figcaption></figure>
+        <figure><img src="img/03-foret.jpg" alt="La cabane de la forêt" width="540" height="1170" loading="lazy"><figcaption>La cabane de la forêt</figcaption></figure>
+        <figure><img src="img/04-desert.jpg" alt="La tente de l'oasis" width="540" height="1170" loading="lazy"><figcaption>La tente de l'oasis</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="univers" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Les univers</p>
+      <h2>Quatre maisons, 40 objets</h2>
+      <p class="lead">Chaque univers a son décor, ses objets et son propre aménagement : tu retrouves tout en revenant.</p>
+      <div class="worlds">
+        <div class="world" style="background:var(--w-mush)"><b>Maison Champignon</b><span>Le premier nid douillet.</span></div>
+        <div class="world" style="background:var(--w-ice)"><b>Igloo des neiges</b><span>Bonnet obligatoire.</span></div>
+        <div class="world" style="background:var(--w-forest)"><b>Cabane de la forêt</b><span>Au cœur des grands arbres.</span></div>
+        <div class="world" style="background:var(--w-desert)"><b>Tente de l'oasis</b><span>Tapis et coussins brodés.</span></div>
+      </div>
+      <p class="lead" style="margin-top:18px">Et pendant les fêtes, un village de Noël apparaît pour quelques semaines…</p>
+    </div>
+  </section>
+
+  <section id="bientot" class="cta">
+    <div class="wrap">
+      <img src="img/kawaii_flanwai.png" alt="" width="170" style="margin:0 auto 10px;height:auto">
+      <h2>Bientôt sur Google Play</h2>
+      <p class="lead" style="margin:0 auto 10px">Kawaii Life arrive sur Android. Il est gratuit, se joue en quelques minutes, et son petit monde continue de vivre doucement quand tu n'es pas là.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://sebastiengerard.github.io/kawaii-life-legal/mentions-legales.html">Mentions légales</a>
+      <a href="https://sebastiengerard.github.io/kawaii-life-legal/politique-confidentialite.html">Confidentialité</a>
+      <a href="https://sebastiengerard.github.io/kawaii-life-legal/conditions-utilisation.html">Conditions</a>
+    </nav>
+    <p>Kawaii Life est un jeu indépendant. Police Fredoka sous licence <a href="OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
